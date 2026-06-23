@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de Tâches</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fond sombre dégradé -->
+    <div class="bg-layer"></div>
+
+    <!-- Particules flottantes -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Toasts -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal de confirmation -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <div class="modal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3 id="modalTitle">Supprimer tout ?</h3>
+            <p id="modalDesc">Cette action est irréversible. Toutes vos tâches seront perdues.</p>
+            <div class="modal-buttons">
+                <button class="modal-cancel" id="modalCancel">Annuler</button>
+                <button class="modal-confirm" id="modalConfirm">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application -->
+    <main class="app-container">
+        <header class="app-header">
+            <div class="icon-badge"><i class="fa-solid fa-list-check"></i></div>
+            <h1>Task<span>Flow</span></h1>
+            <p>Organisez vos journées, atteignez vos objectifs</p>
+        </header>
+
+        <!-- Ajout de tâche -->
+        <section class="add-section" aria-label="Ajouter une tâche">
+            <div class="input-row">
+                <div class="input-wrapper">
+                    <input type="text" id="taskInput" placeholder="Que devez-vous faire ?" maxlength="200" aria-label="Nouvelle tâche">
+                </div>
+                <select class="priority-select" id="prioritySelect" aria-label="Priorité">
+                    <option value="medium">Normale</option>
+                    <option value="high">Urgente</option>
+                    <option value="low">Basse</option>
+                </select>
+                <button class="btn-add" id="addBtn" aria-label="Ajouter">
+                    <i class="fa-solid fa-plus"></i> Ajouter
+                </button>
+            </div>
+        </section>
+
+        <!-- Filtres -->
+        <nav class="filters-bar" aria-label="Filtrer les tâches">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+            <button class="filter-btn" data-filter="active">En cours</button>
+            <button class="filter-btn" data-filter="completed">Terminées</button>
+            <button class="filter-btn" data-filter="high">Urgentes</button>
+            <div class="task-count">
+                <strong id="countActive">0</strong> tâche(s) active(s)
+            </div>
+        </nav>
+
+        <!-- Liste des tâches -->
+        <section class="tasks-list" id="tasksList" aria-label="Liste des tâches"></section>
+
+        <!-- Bouton tout supprimer -->
+        <button class="clear-all-btn" id="clearAllBtn" style="display:none;">
+            <i class="fa-solid fa-trash-can"></i> Supprimer toutes les tâches
+        </button>
+    </main>
+
+    <!-- Barre de sauvegarde -->
+    <div class="save-bar" id="saveBar" role="status">
+        <span class="unsaved-text"><i class="fa-solid fa-circle-exclamation"></i> Modifications non sauvegardées</span>
+        <button class="btn-save" id="saveBtn"><i class="fa-solid fa-floppy-disk"></i> Sauvegarder</button>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
